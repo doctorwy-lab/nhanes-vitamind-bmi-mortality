@@ -1,0 +1,5 @@
+suppressPackageStartupMessages({library(survey);library(dplyr);library(readr)})
+options(survey.lonely.psu="adjust");OUT<-file.path(getwd(),"output","revision2");D<-readRDS(file.path(OUT,"revision2_analysis_df.rds"))%>%filter(BMXBMI>=18.5);G6<-levels(D$joint6_noUW)
+des<-svydesign(id=~SDMVPSU,strata=~SDMVSTRA_6yr,weights=~WTMEC6YR,nest=TRUE,data=D)
+rows<-list();for(v in c("dm","low_hdl","htn","cvd","abdo_def")){tmp<-D;tmp$ind<-tmp[[v]];dd<-svydesign(id=~SDMVPSU,strata=~SDMVSTRA_6yr,weights=~WTMEC6YR,nest=TRUE,data=tmp);m<-svyby(~ind,~joint6_noUW,dd,svymean,na.rm=TRUE,vartype="se",keep.names=FALSE);o<-svymean(~ind,dd,na.rm=TRUE);vals<-setNames(sprintf("%.2f",100*m$ind),m$joint6_noUW);rows[[v]]<-data.frame(variable=v,level="Yes",Overall=sprintf("%.2f",100*coef(o)[1]),as.list(vals),check.names=FALSE)}
+T<-read_csv(file.path(OUT,"r2_table1_baseline_joint6.csv"),show_col_types=FALSE)%>%bind_rows(bind_rows(rows));write_csv(T,file.path(OUT,"r2_table1_baseline_joint6.csv"));print(bind_rows(rows),row.names=FALSE)
