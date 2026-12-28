@@ -1,0 +1,38 @@
+﻿变量类别,变量/派生指标,变量名,数据文件,可用周期,用途与定义,核验状态
+抽样与设计,受访者唯一标识,SEQN,DEMO_*.xpt,2007–2018 全部,跨文件主键；与2019 LMF按SEQN链接,已核验
+抽样与设计,年龄（岁）,RIDAGEYR,DEMO_*.xpt,2007–2018 全部,纳入≥20岁成人；80岁及以上顶码为80,已核验
+抽样与设计,性别,RIAGENDR,DEMO_*.xpt,2007–2018 全部,1=男，2=女；腰围与亚组分层依据,已核验
+抽样与设计,种族/族裔,RIDRETH1,DEMO_*.xpt,2007–2018 全部,协变量与效应修饰；2011起亚裔分类有调整,已核验
+抽样与设计,妊娠状态,RIDEXPRG,DEMO_*.xpt,2007–2018 全部,排除MEC检查时妊娠女性,已核验
+抽样与设计,教育水平,DMDEDUC2,DEMO_*.xpt,2007–2018 成人,协变量；25–64岁适用，老年按缺失单独处理,按周期核对
+抽样与设计,贫困收入比,INDFMPIR,DEMO_*.xpt,2007–2018 全部,协变量；社会经济地位,按周期核对
+抽样与设计,检查半年度（日照代理）,RIDEXMON,DEMO_*.xpt,2007–2018 全部,1=11月–4月（低UV）、2=5月–10月（高UV）；公开文件无MECMONTH,已核验（预跑）
+抽样与设计,2年MEC体检权重,WTMEC2YR,DEMO_*.xpt,2007–2018 全部,主权重；6周期合并 WTMEC6YR=WTMEC2YR/6,已核验
+抽样与设计,2年空腹子样本权重,WTSAF2YR,DEMO_*.xpt,2007–2018 全部,仅空腹指标子分析使用；不可与MEC权重混用,按周期核对
+抽样与设计,伪分层 / 伪PSU,SDMVSTRA / SDMVPSU,DEMO_*.xpt,2007–2018 全部,方差估计必需；svydesign需 nest=TRUE,已核验
+抽样与设计,周期编码,SDDSRVYR,DEMO_*.xpt,2007–2018 全部,标记2007–2008至2017–2018共6个2年周期,已核验
+暴露-维生素D,总25-羟维生素D (nmol/L),LBXVIDMS,VID_E–VID_J.xpt,2007–2018（6周期）,"主暴露：25OHD2+25OHD3，不含3-epi；缺乏<50 nmol/L；各周期有效n约7,409–8,700",已核验（CDC codebook）
+暴露-维生素D,25(OH)D2 / D3 / 3-epi-D3,LBXVD2MS / LBXVD3MS / LBXVE3MS,VID_E–VID_J.xpt,2007–2018（6周期）,亚型敏感性分析；LLOD 2.05/2.23/1.64 nmol/L,已核验
+暴露-肥胖,体重指数 BMI (kg/m²),BMXBMI,BMX_E–BMX_J.xpt,2007–2018（6周期）,主肥胖定义：BMI≥30 kg/m²,按周期核对
+暴露-肥胖,腰围 (cm),BMXWAIST,BMX_E–BMX_J.xpt,2007–2018（6周期）,腹型肥胖敏感性：男≥102、女≥88 cm；计算WHtR,按周期核对
+暴露-肥胖,身高 / 体重,BMXHT / BMXWT,BMX_E–BMX_J.xpt,2007–2018（6周期）,构造RFM等新型脂肪指标,按周期核对
+主要结局-死亡,死亡链接资格,ELIGSTAT,2019 Public-use LMF,1999–2018（随访至2019-12-31）,仅纳入ELIGSTAT=1；2=未满18岁不公开；3=不符合链接资格,已核验
+主要结局-死亡,最终生存状态,MORTSTAT,2019 Public-use LMF,1999–2018,0=推定存活，1=推定死亡,已核验
+主要结局-死亡,随访月数（访谈起）,PERMTH_INT,2019 Public-use LMF,1999–2018,Cox时间尺度；生存者截至2019-12-31,已核验
+主要结局-死亡,随访月数（MEC起）,PERMTH_EXM,2019 Public-use LMF,1999–2018,敏感性：以体检日为起点,已核验
+主要结局-死亡,底层死因（113分类）,UCOD_LEADING,2019 Public-use LMF,1999–2018,001=心脏病（全周期可用）；002=恶性肿瘤；005=脑血管病；010=其他死因。注意：2015–2018 NHANES仅提供001/002/010，不单列脑血管病(005),已核验（预跑）
+次要结局-MASLD,中位CAP (dB/m),LUXCAPM,LUX_J.xpt,仅2017–2018,VCTE肝脂肪变：CAP≥248 dB/m + ≥1项代谢危险因素；排除过量饮酒及病毒性肝炎,已核验（CDC codebook）
+次要结局-MASLD,CAP四分位距 / 肝硬度(kPa),LUXCPIQR / LUXSMED,LUX_J.xpt,仅2017–2018,质控指标（建议IQR<30%中位值）与显著纤维化(≥7.9或8.0 kPa),已核验
+次要结局-MASLD,弹性成像检查状态,LUAXSTAT,LUX_J.xpt,仅2017–2018,完成状态与有效性判定；目标人群12–150岁,已核验
+次要结局-CKD,血清肌酐 (mg/dL),LBXSCR,BIOPRO_*.xpt,2007–2018（6周期）,CKD-EPI 2021计算eGFR；eGFR<60 ml/min/1.73m²,按周期核对
+次要结局-CKD,尿白蛋白 / 尿肌酐,URXUMA / URXUCR,ALB_CR_*.xpt,2007–2018（6周期）,UACR(mg/g)=100×URXUMA/URXUCR；≥30 mg/g；与eGFR联合定义CKD,已核验（预跑）
+协变量-代谢,空腹血糖 / HbA1c,LBXGLU / LBXGH,GLU_*.xpt / GHB_*.xpt,2007–2018（部分周期）,糖尿病定义与代谢风险因素；HbA1c文件名为GHB_*,已核验（预跑）
+协变量-代谢,总胆固醇 / 甘油三酯 / HDL-C,LBXTC / LBXTR / LBDHDD,TCHOL_*.xpt / TRIGLY_*.xpt / HDL_*.xpt,2007–2018 全部,血脂异常与MASLD代谢危险因素；总胆固醇文件名为TCHOL_*,已核验（预跑）
+协变量-代谢,收缩压 / 舒张压（多次读数）,BPXSY1–BPXSY4 / BPXDI1–BPXDI4,BPX_*.xpt,2007–2018 全部,取有效读数均值；高血压定义,按周期核对
+协变量-代谢,CRP / ALT / AST / GGT,LBXCRP(2007–2010) / LBXHSCRP(2015–2018) / LBXSATSI / LBXSASSI / LBXSGTSI,CRP_E–F / HSCRP_I–J / BIOPRO_*.xpt,CRP 仅 2007–2010、2015–2018；2011–2014 未测,"炎症与肝损伤；crp_mgL=coalesce(LBXCRP,LBXHSCRP) 仅作敏感性分析",已核验（预跑）
+协变量-钙磷轴,PTH / 总钙 / 白蛋白 / 磷,LBXPTH / LBXSCA / LBXSAL / LBXSPH,PTH_*.xpt / BIOPRO_*.xpt,2007–2018 部分周期,机制性敏感性分析（脂肪稀释假说），不进主模型,按周期核对
+协变量-行为,吸烟状态 / 每日支数,SMQ020 / SMQ040,SMQ_*.xpt,2007–2018 全部,现在/既往/ never 吸烟,按周期核对
+协变量-行为,饮酒（过去一年是否≥12次）,ALQ101(2007–2016) / ALQ111(2017–2018) / ALQ130,ALQ_*.xpt,2007–2018 全部,协变量；MASLD分析中排除过量饮酒；ALQ100不存在,已核验（预跑）
+协变量-行为,体力活动,PAQ605 / PAQ610 / PAQ635 / PAQ640 / PAQ665,PAQ_*.xpt,2007–2018 全部,PAQ605/635/665为1=是2=否；PAQ620/650为分类码非分钟数，故用pa_any二分类,已核验（预跑）
+协变量-病史,糖尿病 / 高血压自报与用药,DIQ010 / BPQ020 / BPQ040A,DIQ_*.xpt / BPQ_*.xpt,2007–2018 全部,基线共病；排除或分层,按周期核对
+扩展暴露（可选）,血清维生素B12 / 叶酸 / RBC叶酸,LBXB12 / LBDFOLSI / LBDRBFSI,L06NB_*.xpt / FOL_*.xpt,"B12:1999–2006,2011–2014；叶酸形式各期不一",第二篇文章或多维生素扩展；因周期不齐不纳入本次主模型,已核验（周期不齐）
